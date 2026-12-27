@@ -1,121 +1,98 @@
-SC
-LABORATORIUM VIRTUAL · TEKNIK ELEKTRO
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorium interaktif Sistem Kontrol untuk mahasiswa Teknik Elektro: Open Loop, Closed Loop, PID, gangguan, dan kestabilan sistem." />
+  <meta name="theme-color" content="#10233f">
+  <title>Laboratorium Sistem Kontrol | Teknik Elektro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">SC</div>
+    <div>
+      <p class="eyebrow">LABORATORIUM VIRTUAL · TEKNIK ELEKTRO</p>
+      <h1>Simulasi Sistem Kontrol</h1>
+    </div>
+    <span class="top-tag">Semester 5</span>
+  </header>
 
-Simulasi Sistem Kontrol
-Semester 5
-PRAKTIKUM INTERAKTIF
+  <main class="container">
+    <section class="intro panel">
+      <div>
+        <p class="eyebrow">PRAKTIKUM INTERAKTIF</p>
+        <h2>Pelajari respons sistem melalui eksperimen.</h2>
+        <p>Ubah parameter kontroler, berikan gangguan, lalu amati pengaruhnya terhadap respons keluaran. Simulasi ini menggunakan model edukasi orde dua dan berjalan langsung di browser.</p>
+      </div>
+      <div class="intro-stat"><strong>3</strong><span>modul pembelajaran</span></div>
+    </section>
 
-Pelajari respons sistem melalui eksperimen.
-Ubah parameter kontroler, berikan gangguan, lalu amati pengaruhnya terhadap respons keluaran. Simulasi ini menggunakan model edukasi orde dua dan berjalan langsung di browser.
+    <nav class="tabs" aria-label="Modul simulasi">
+      <button class="tab active" data-tab="pid">01 · Kontrol PID</button>
+      <button class="tab" data-tab="loop">02 · Open & Closed Loop</button>
+      <button class="tab" data-tab="stability">03 · Kestabilan</button>
+    </nav>
 
-3modul pembelajaran
-01 · Kontrol PID 02 · Open & Closed Loop 03 · Kestabilan
-MODUL 01
+    <section id="pid" class="tab-panel active">
+      <div class="section-heading">
+        <div><p class="eyebrow">MODUL 01</p><h2>Eksperimen PID Controller</h2><p>Target keluaran sistem adalah 1 (setara 100%). Amati overshoot, settling time, dan error keadaan tunak.</p></div>
+        <span class="status-pill" id="pidStatus">Siap disimulasikan</span>
+      </div>
+      <div class="work-grid">
+        <aside class="panel controls">
+          <h3>Pengaturan kontroler</h3>
+          <label class="field-label" for="controller">Jenis kontroler</label>
+          <select id="controller"><option value="PID">PID</option><option value="P">P saja</option><option value="PI">PI</option><option value="PD">PD</option></select>
+          <div class="slider-field"><div><label for="kp">Proportional (Kp)</label><output id="kpOut">30</output></div><input id="kp" type="range" min="0" max="100" step="1" value="30"><small>Memperkuat respons berdasarkan besar error.</small></div>
+          <div class="slider-field"><div><label for="ki">Integral (Ki)</label><output id="kiOut">3.0</output></div><input id="ki" type="range" min="0" max="30" step="0.5" value="3"><small>Membantu menghilangkan error yang menetap.</small></div>
+          <div class="slider-field"><div><label for="kd">Derivative (Kd)</label><output id="kdOut">8.0</output></div><input id="kd" type="range" min="0" max="30" step="0.5" value="8"><small>Memberikan efek redaman terhadap perubahan error.</small></div>
+          <hr>
+          <h3>Karakteristik plant</h3>
+          <div class="slider-field"><div><label for="zeta">Rasio redaman (ζ)</label><output id="zetaOut">0.35</output></div><input id="zeta" type="range" min="0.10" max="1.50" step="0.05" value="0.35"></div>
+          <div class="slider-field"><div><label for="wn">Frekuensi alami (ωn)</label><output id="wnOut">2.0 rad/s</output></div><input id="wn" type="range" min="0.5" max="5" step="0.1" value="2"></div>
+          <hr>
+          <label class="check-row"><input type="checkbox" id="disturbance"> <span><b>Aktifkan gangguan</b><small>Gangguan beban pada detik ke-4 sampai 4,5.</small></span></label>
+          <div class="button-row"><button class="btn btn-primary" id="runPid">Jalankan simulasi</button><button class="btn btn-light" id="resetPid">Reset</button></div>
+          <div class="preset-row"><button class="btn btn-outline" id="presetDamped">Redaman tinggi</button><button class="btn btn-outline" id="presetAggressive">Respons agresif</button></div>
+        </aside>
+        <div class="results-column">
+          <div class="metrics">
+            <article class="metric-card"><span>Overshoot</span><strong id="overshoot">—</strong><small>Persen dari setpoint</small></article>
+            <article class="metric-card"><span>Settling time</span><strong id="settling">—</strong><small>Zona toleransi ±2%</small></article>
+            <article class="metric-card"><span>Error akhir</span><strong id="finalError">—</strong><small>Persen dari setpoint</small></article>
+          </div>
+          <article class="panel chart-panel"><div class="chart-title"><div><h3>Grafik respons waktu</h3><p>Setpoint dibandingkan dengan keluaran sistem.</p></div><span class="legend"><i class="legend-set"></i> Setpoint <i class="legend-out"></i> Output</span></div><canvas id="pidChart" height="300" aria-label="Grafik respons sistem terhadap waktu"></canvas></article>
+          <article class="panel explanation"><h3>Interpretasi hasil</h3><p id="pidInterpretation">Atur parameter kemudian jalankan simulasi untuk melihat interpretasi hasil.</p></article>
+        </div>
+      </div>
+      <article class="panel theory"><h3>Dasar teori singkat</h3><p>Kontroler PID membentuk sinyal kendali dari tiga komponen: proporsional terhadap error, integral terhadap akumulasi error, dan derivatif terhadap laju perubahan error.</p><div class="formula">u(t) = Kp·e(t) + Ki∫e(t)dt + Kd·de(t)/dt</div><p class="muted">Model plant yang digunakan: y'' + 2ζωn y' + ωn² y = ωn² u + d(t). Model ini disederhanakan untuk pembelajaran, bukan representasi motor atau robot industri tertentu.</p></article>
+    </section>
 
-Eksperimen PID Controller
-Target keluaran sistem adalah 1 (setara 100%). Amati overshoot, settling time, dan error keadaan tunak.
+    <section id="loop" class="tab-panel">
+      <div class="section-heading"><div><p class="eyebrow">MODUL 02</p><h2>Open Loop vs Closed Loop</h2><p>Bandingkan sistem pemanas air yang bekerja berdasarkan timer dengan sistem yang menggunakan sensor suhu.</p></div></div>
+      <div class="loop-grid">
+        <article class="panel loop-card"><span class="type-label">SISTEM A · OPEN LOOP</span><h3>Pemanas berbasis timer</h3><p>Pemanas bekerja sesuai jadwal, tanpa membaca suhu aktual.</p><div class="diagram"><div class="block">Timer<br><small>10 menit/jam</small></div><span>→</span><div class="block heater">Pemanas</div><span>→</span><div class="block tank">Tangki air</div></div><div class="temperature"><span>Suhu air saat ini</span><strong id="openTemp">60.0 °C</strong></div><div class="bar"><i id="openBar"></i></div><p class="muted" id="openMessage">Sistem berjalan sesuai jadwal timer.</p></article>
+        <article class="panel loop-card"><span class="type-label closed">SISTEM B · CLOSED LOOP</span><h3>Pemanas dengan sensor</h3><p>Termokopel membaca suhu dan kontroler mengoreksi pemanasan.</p><div class="diagram"><div class="block">Setpoint<br><small>60 °C</small></div><span>→</span><div class="block heater">Kontroler</div><span>→</span><div class="block tank">Tangki air</div></div><div class="temperature"><span>Suhu air saat ini</span><strong id="closedTemp">60.0 °C</strong></div><div class="bar"><i id="closedBar"></i></div><p class="muted" id="closedMessage">Sensor memantau suhu secara berkala.</p></article>
+      </div>
+      <article class="panel disturbance-panel"><div><h3>Berikan gangguan pada kedua sistem</h3><p>Simulasikan ruangan lebih dingin dan pengisian tangki dengan air dingin.</p></div><div class="button-row"><button class="btn btn-primary" id="applyDisturbance">Isi air dingin + suhu ruangan turun</button><button class="btn btn-light" id="resetLoop">Pulihkan kondisi awal</button></div><p class="muted" id="loopConclusion">Jalankan gangguan untuk membandingkan kemampuan kedua sistem mempertahankan setpoint.</p></article>
+      <p class="note">Catatan: ilustrasi menggunakan model termal sederhana untuk menunjukkan prinsip umpan balik. Nilainya bukan hasil pengukuran alat nyata.</p>
+    </section>
 
-Siap disimulasikan
-Pengaturan kontroler
-Jenis kontroler 
-PID
-Proportional (Kp)30
+    <section id="stability" class="tab-panel">
+      <div class="section-heading"><div><p class="eyebrow">MODUL 03</p><h2>Analisis kestabilan sistem</h2><p>Gunakan fungsi alih pada soal UPK untuk melihat pengaruh gain K terhadap letak pole dan kestabilan.</p></div></div>
+      <article class="panel stability-panel">
+        <div class="transfer"><span>Fungsi alih closed-loop</span><strong>T(s) = 10 / [s² + (4 − K)s + 10]</strong></div>
+        <div class="slider-field"><div><label for="gainK">Penguatan K</label><output id="gainOut">2.0</output></div><input id="gainK" type="range" min="-2" max="7" step="0.1" value="2"></div>
+        <div class="stability-result"><span id="stabilityBadge" class="status-pill stable">STABIL</span><h3 id="stabilityTitle">Sistem stabil</h3><p id="stabilityText">Kedua pole memiliki bagian real negatif, sehingga respons alami mereda terhadap waktu.</p></div>
+        <div class="pole-layout"><div><h4>Letak pole pada bidang-s</h4><canvas id="poleChart" height="280" aria-label="Diagram letak pole pada bidang s"></canvas></div><div class="pole-values"><h4>Nilai pole</h4><p id="poleOne">s₁ = —</p><p id="poleTwo">s₂ = —</p><p class="muted">Sumbu horizontal menunjukkan bagian real dan sumbu vertikal menunjukkan bagian imajiner.</p></div></div>
+        <div class="example-row"><button class="btn btn-outline" data-k="2">K = 2 · Stabil</button><button class="btn btn-outline" data-k="4">K = 4 · Marginal</button><button class="btn btn-outline" data-k="6">K = 6 · Tidak stabil</button></div>
+      </article>
+      <article class="panel theory"><h3>Kriteria kestabilan</h3><p>Persamaan karakteristiknya adalah s² + (4 − K)s + 10 = 0. Untuk sistem orde dua, syarat stabil adalah seluruh koefisien bernilai positif.</p><div class="formula">4 − K &gt; 0  →  K &lt; 4</div><p class="muted">K = 4 menghasilkan pole pada s = ±j√10 (osilasi tak teredam pada model ideal). K = 6 menghasilkan pole 1 ± j3, sehingga respons osilasinya membesar.</p></article>
+    </section>
 
-Memperkuat respons berdasarkan besar error.
-Integral (Ki)3.0
-
-Membantu menghilangkan error yang menetap.
-Derivative (Kd)8.0
-
-Memberikan efek redaman terhadap perubahan error.
-Karakteristik plant
-Rasio redaman (ζ)0.35
-
-Frekuensi alami (ωn)2.0 rad/s
-
- Aktifkan gangguanGangguan beban pada detik ke-4 sampai 4,5.
-Jalankan simulasiReset
-Redaman tinggiRespons agresif
-Overshoot—Persen dari setpoint
-Settling time—Zona toleransi ±2%
-Error akhir—Persen dari setpoint
-Grafik respons waktu
-Setpoint dibandingkan dengan keluaran sistem.
-
-Setpoint Output
-Interpretasi hasil
-Atur parameter kemudian jalankan simulasi untuk melihat interpretasi hasil.
-
-Dasar teori singkat
-Kontroler PID membentuk sinyal kendali dari tiga komponen: proporsional terhadap error, integral terhadap akumulasi error, dan derivatif terhadap laju perubahan error.
-
-u(t) = Kp·e(t) + Ki∫e(t)dt + Kd·de(t)/dt
-Model plant yang digunakan: y'' + 2ζωn y' + ωn² y = ωn² u + d(t). Model ini disederhanakan untuk pembelajaran, bukan representasi motor atau robot industri tertentu.
-
-MODUL 02
-
-Open Loop vs Closed Loop
-Bandingkan sistem pemanas air yang bekerja berdasarkan timer dengan sistem yang menggunakan sensor suhu.
-
-SISTEM A · OPEN LOOP
-Pemanas berbasis timer
-Pemanas bekerja sesuai jadwal, tanpa membaca suhu aktual.
-
-Timer
-10 menit/jam
-→
-Pemanas
-→
-Tangki air
-Suhu air saat ini60.0 °C
-Sistem berjalan sesuai jadwal timer.
-
-SISTEM B · CLOSED LOOP
-Pemanas dengan sensor
-Termokopel membaca suhu dan kontroler mengoreksi pemanasan.
-
-Setpoint
-60 °C
-→
-Kontroler
-→
-Tangki air
-Suhu air saat ini60.0 °C
-Sensor memantau suhu secara berkala.
-
-Berikan gangguan pada kedua sistem
-Simulasikan ruangan lebih dingin dan pengisian tangki dengan air dingin.
-
-Isi air dingin + suhu ruangan turunPulihkan kondisi awal
-Jalankan gangguan untuk membandingkan kemampuan kedua sistem mempertahankan setpoint.
-
-Catatan: ilustrasi menggunakan model termal sederhana untuk menunjukkan prinsip umpan balik. Nilainya bukan hasil pengukuran alat nyata.
-
-MODUL 03
-
-Analisis kestabilan sistem
-Gunakan fungsi alih pada soal UPK untuk melihat pengaruh gain K terhadap letak pole dan kestabilan.
-
-Fungsi alih closed-loopT(s) = 10 / [s² + (4 − K)s + 10]
-Penguatan K2.0
-
-STABIL
-Sistem stabil
-Kedua pole memiliki bagian real negatif, sehingga respons alami mereda terhadap waktu.
-
-Letak pole pada bidang-s
-Nilai pole
-s₁ = —
-
-s₂ = —
-
-Sumbu horizontal menunjukkan bagian real dan sumbu vertikal menunjukkan bagian imajiner.
-
-K = 2 · StabilK = 4 · MarginalK = 6 · Tidak stabil
-Kriteria kestabilan
-Persamaan karakteristiknya adalah s² + (4 − K)s + 10 = 0. Untuk sistem orde dua, syarat stabil adalah seluruh koefisien bernilai positif.
-
-4 − K > 0 → K < 4
-K = 4 menghasilkan pole pada s = ±j√10 (osilasi tak teredam pada model ideal). K = 6 menghasilkan pole 1 ± j3, sehingga respons osilasinya membesar.
-
-Laboratorium Virtual Sistem KontrolMedia pembelajaran · Teknik Elektro
+    <footer><span>Laboratorium Virtual Sistem Kontrol</span><span>Media pembelajaran · Teknik Elektro</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
