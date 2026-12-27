@@ -1,0 +1,121 @@
+SC
+LABORATORIUM VIRTUAL · TEKNIK ELEKTRO
+
+Simulasi Sistem Kontrol
+Semester 5
+PRAKTIKUM INTERAKTIF
+
+Pelajari respons sistem melalui eksperimen.
+Ubah parameter kontroler, berikan gangguan, lalu amati pengaruhnya terhadap respons keluaran. Simulasi ini menggunakan model edukasi orde dua dan berjalan langsung di browser.
+
+3modul pembelajaran
+01 · Kontrol PID 02 · Open & Closed Loop 03 · Kestabilan
+MODUL 01
+
+Eksperimen PID Controller
+Target keluaran sistem adalah 1 (setara 100%). Amati overshoot, settling time, dan error keadaan tunak.
+
+Siap disimulasikan
+Pengaturan kontroler
+Jenis kontroler 
+PID
+Proportional (Kp)30
+
+Memperkuat respons berdasarkan besar error.
+Integral (Ki)3.0
+
+Membantu menghilangkan error yang menetap.
+Derivative (Kd)8.0
+
+Memberikan efek redaman terhadap perubahan error.
+Karakteristik plant
+Rasio redaman (ζ)0.35
+
+Frekuensi alami (ωn)2.0 rad/s
+
+ Aktifkan gangguanGangguan beban pada detik ke-4 sampai 4,5.
+Jalankan simulasiReset
+Redaman tinggiRespons agresif
+Overshoot—Persen dari setpoint
+Settling time—Zona toleransi ±2%
+Error akhir—Persen dari setpoint
+Grafik respons waktu
+Setpoint dibandingkan dengan keluaran sistem.
+
+Setpoint Output
+Interpretasi hasil
+Atur parameter kemudian jalankan simulasi untuk melihat interpretasi hasil.
+
+Dasar teori singkat
+Kontroler PID membentuk sinyal kendali dari tiga komponen: proporsional terhadap error, integral terhadap akumulasi error, dan derivatif terhadap laju perubahan error.
+
+u(t) = Kp·e(t) + Ki∫e(t)dt + Kd·de(t)/dt
+Model plant yang digunakan: y'' + 2ζωn y' + ωn² y = ωn² u + d(t). Model ini disederhanakan untuk pembelajaran, bukan representasi motor atau robot industri tertentu.
+
+MODUL 02
+
+Open Loop vs Closed Loop
+Bandingkan sistem pemanas air yang bekerja berdasarkan timer dengan sistem yang menggunakan sensor suhu.
+
+SISTEM A · OPEN LOOP
+Pemanas berbasis timer
+Pemanas bekerja sesuai jadwal, tanpa membaca suhu aktual.
+
+Timer
+10 menit/jam
+→
+Pemanas
+→
+Tangki air
+Suhu air saat ini60.0 °C
+Sistem berjalan sesuai jadwal timer.
+
+SISTEM B · CLOSED LOOP
+Pemanas dengan sensor
+Termokopel membaca suhu dan kontroler mengoreksi pemanasan.
+
+Setpoint
+60 °C
+→
+Kontroler
+→
+Tangki air
+Suhu air saat ini60.0 °C
+Sensor memantau suhu secara berkala.
+
+Berikan gangguan pada kedua sistem
+Simulasikan ruangan lebih dingin dan pengisian tangki dengan air dingin.
+
+Isi air dingin + suhu ruangan turunPulihkan kondisi awal
+Jalankan gangguan untuk membandingkan kemampuan kedua sistem mempertahankan setpoint.
+
+Catatan: ilustrasi menggunakan model termal sederhana untuk menunjukkan prinsip umpan balik. Nilainya bukan hasil pengukuran alat nyata.
+
+MODUL 03
+
+Analisis kestabilan sistem
+Gunakan fungsi alih pada soal UPK untuk melihat pengaruh gain K terhadap letak pole dan kestabilan.
+
+Fungsi alih closed-loopT(s) = 10 / [s² + (4 − K)s + 10]
+Penguatan K2.0
+
+STABIL
+Sistem stabil
+Kedua pole memiliki bagian real negatif, sehingga respons alami mereda terhadap waktu.
+
+Letak pole pada bidang-s
+Nilai pole
+s₁ = —
+
+s₂ = —
+
+Sumbu horizontal menunjukkan bagian real dan sumbu vertikal menunjukkan bagian imajiner.
+
+K = 2 · StabilK = 4 · MarginalK = 6 · Tidak stabil
+Kriteria kestabilan
+Persamaan karakteristiknya adalah s² + (4 − K)s + 10 = 0. Untuk sistem orde dua, syarat stabil adalah seluruh koefisien bernilai positif.
+
+4 − K > 0 → K < 4
+K = 4 menghasilkan pole pada s = ±j√10 (osilasi tak teredam pada model ideal). K = 6 menghasilkan pole 1 ± j3, sehingga respons osilasinya membesar.
+
+Laboratorium Virtual Sistem KontrolMedia pembelajaran · Teknik Elektro
